@@ -1,5 +1,5 @@
 // Supabase "ébresztő": az ingyenes Supabase projektet 7 nap inaktivitás után szünetelteti.
-// A Vercel ütemezett feladata (vercel.json → crons) hetente kétszer meghívja ezt a végpontot,
+// A Vercel ütemezett feladata (vercel.json → crons) 6 naponta (a hónap 1., 7., 13., 19., 25., 31. napján) meghívja ezt a végpontot,
 // ami egy-egy apró lekérdezést futtat a táblákon, így az adatbázis mindig "aktív" marad.
 // Semmit nem ír és nem ad vissza adatot.
 

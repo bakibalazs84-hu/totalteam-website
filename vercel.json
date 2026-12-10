@@ -1,5 +1,5 @@
 {
   "crons": [
-    { "path": "/api/ebreszto", "schedule": "0 6 * * 1,4" }
+    { "path": "/api/ebreszto", "schedule": "0 6 */6 * *" }
   ]
 }
