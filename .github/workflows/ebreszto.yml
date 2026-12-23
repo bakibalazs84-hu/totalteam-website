@@ -1,0 +1,21 @@
+# Supabase ébresztő (tartalék): hetente kétszer meghívja az /api/ebreszto végpontot,
+# hogy az ingyenes Supabase projekt ne álljon le 7 nap inaktivitás miatt.
+# A Vercel saját ütemezője (vercel.json → crons) nem futott le megbízhatóan, ezért fut ez is.
+# Kézzel is indítható: GitHub → Actions → Supabase ébresztő → Run workflow.
+name: Supabase ébresztő
+on:
+  schedule:
+    - cron: '17 6 * * 1,4'   # hétfő és csütörtök 6:17 UTC (7:17 magyar idő)
+  workflow_dispatch: {}
+jobs:
+  ebreszto:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ébresztés
+        run: |
+          for i in 1 2 3; do
+            out=$(curl -sS --max-time 60 https://totalteam-website.vercel.app/api/ebreszto) && echo "$out" | grep -q '"ok":true' && { echo "$out"; exit 0; }
+            echo "Próba $i sikertelen: $out"; sleep 30
+          done
+          exit 1
